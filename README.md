@@ -29,13 +29,32 @@ Los experimentos se hicieron en CPU, con subconjuntos de WFLW y pocas épocas. L
 
 La destilación y el pseudoetiquetado empeoraron la línea base en estas corridas. La explicación está en la bitácora: el profesor era más débil que el alumno y las pseudoetiquetas venían de un modelo todavía inestable.
 
-## Instalación
+## Docker
 
-Hace falta Python 3.11 o superior y [uv](https://docs.astral.sh/uv/).
+La forma más rápida de levantar todo. La imagen trae PyTorch con ROCm para la GPU AMD y Jupyter.
 
 ```bash
 git clone https://github.com/TrynaFindMimi/Amta.git
 cd Amta
+docker compose up --build
+```
+
+Después abre <http://127.0.0.1:8888>. Los cuadernos, datos y artefactos quedan montados desde el repositorio.
+
+Para comprobar la GPU y correr las pruebas:
+
+```bash
+docker compose run --rm amta python -c "import torch; print(torch.cuda.is_available())"
+docker compose run --rm amta pytest
+```
+
+La imagen pesa unos 12,5 GB. Si la GPU no aparece, revisa que el host tenga el driver `amdgpu` y `/dev/kfd`. En equipos sin GPU AMD el contenedor funciona igual, pero en CPU.
+
+## Instalación local
+
+Hace falta Python 3.11 o superior y [uv](https://docs.astral.sh/uv/).
+
+```bash
 uv sync
 ```
 

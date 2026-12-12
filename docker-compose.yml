@@ -1,0 +1,28 @@
+services:
+  amta:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-rocm/pytorch:rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0}
+    image: amta:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    environment:
+      HOME: /tmp
+      PYTHONUNBUFFERED: "1"
+      HSA_OVERRIDE_GFX_VERSION: "${HSA_OVERRIDE_GFX_VERSION:-9.0.0}"
+      AMTA_SIZE: "${AMTA_SIZE:-96}"
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    security_opt:
+      - seccomp:unconfined
+    ipc: host
+    shm_size: "2gb"
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/app
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+      --ServerApp.token= --ServerApp.password= --ServerApp.root_dir=/app
