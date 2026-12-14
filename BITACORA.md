@@ -160,3 +160,29 @@ uv run jupyter lab
 ```
 
 Cada cuaderno guarda métricas y figuras en `artifacts/pruebaN/`; las salidas ejecutadas quedan dentro del `.ipynb`.
+
+---
+
+## Anexo — Destilación ReID con coseno fijo en 0,50 (7 nov – 14 dic)
+
+Trabajo paralelo al de WFLW, integrado a este repo el 14 de diciembre. El detalle
+completo está en [`BITACORA_REID_COSENO.md`](BITACORA_REID_COSENO.md) y los números
+versionados en [`resultados_reid_coseno.json`](resultados_reid_coseno.json).
+
+| Fecha | Hito |
+|---|---|
+| 7 nov | Inicio del periodo documentado; sin commits versionados en el repo de origen hasta el 12 dic. |
+| 13 dic | Primera destilación ReID DINOv2 → MobileNetV3: coseno 0,5568, umbral 0,50, 21 identidades de alumno vs 44 del maestro. |
+| 14 dic | Prueba con 4 videos del repo (2.708 recortes), 480 positivos y 800 negativos, 40 épocas + afinado relacional. |
+| 14 dic | Integración en `Amta`: inicialización ridge, pérdida por identidad, TorchScript optimizado, latencia por lote y este anexo. |
+
+**Resultado inicial:** el alumno original dio coseno **0,5922**, separación
+**0,0000** y accuracy **0,3750** a 0,50. Una sonda de proyección cerrada mostró
+que agrandar el backbone no ayuda en el split de cámara nueva: MobileNetV3-Small
+0,5233, MobileNetV3-Large 0,4178 y ResNet50 0,1824 en validación. Con el split
+`in_domain` (80/20 mezclado), MobileNetV3-Small + ridge ya alcanza **0,7619**
+antes de entrenar.
+
+El código quedó en `amta/reid/prueba_coseno_reid.py`. Los videos y la caché se
+lean desde `../AMTA_prueba1_destilation/v-jepa-2`; los checkpoints y logs se
+guardan en `artifacts/reid_coseno/` y no se versionan.

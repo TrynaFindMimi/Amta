@@ -1,0 +1,106 @@
+{
+  "fecha": "2026-12-14 19:41:30",
+  "umbral": 0.5,
+  "teacher_modelo": "facebook/dinov2-small",
+  "videos": [
+    "clip_tienda_1",
+    "clip_tienda_2",
+    "clip_tienda_3",
+    "store_trim"
+  ],
+  "n_recortes": 2708,
+  "n_train": 2166,
+  "n_val": 542,
+  "n_pares_pos": 460,
+  "n_pares_neg": 132,
+  "semilla": 42,
+  "split": "in_domain",
+  "hiperparametros": {
+    "epochs": 60,
+    "batch": 48,
+    "lr": 0.001,
+    "stride": 6,
+    "max_crops_por_clip": 1200,
+    "pares": 0.35,
+    "jitter": 0.15,
+    "threads": 8
+  },
+  "teacher": {
+    "pos_media": 0.6428,
+    "neg_media": 0.381,
+    "separacion": 0.2618,
+    "tpr_umbral_050": 0.8217,
+    "tnr_umbral_050": 0.8561,
+    "accuracy_umbral_050": 0.8294,
+    "pos_p10": 0.4435,
+    "neg_p90": 0.5224
+  },
+  "teacher_ic95_accuracy_050": [
+    0.8006,
+    0.8598
+  ],
+  "variantes": {
+    "baseline": {
+      "checkpoint": "/home/mimi/AMTA_prueba1_destilation/v-jepa-2/results/student_reid_ts.pt",
+      "coseno_val": 0.5359,
+      "peso_mb": 4.39,
+      "ms_por_recorte": 13.5,
+      "ms_por_recorte_lote": 12.71,
+      "fiabilidad": {
+        "pos_media": 1.0,
+        "neg_media": 1.0,
+        "separacion": 0.0,
+        "tpr_umbral_050": 1.0,
+        "tnr_umbral_050": 0.0,
+        "accuracy_umbral_050": 0.777,
+        "pos_p10": 1.0,
+        "neg_p90": 1.0
+      },
+      "ic95_coseno_val": [
+        0.5255,
+        0.546
+      ],
+      "ic95_accuracy_050": [
+        0.7416,
+        0.8091
+      ],
+      "historial_val_cos": [],
+      "razones_vs_teacher": {
+        "coseno": 0.5359,
+        "separacion": 0.0,
+        "accuracy_050": 0.9368
+      }
+    },
+    "mejorado": {
+      "checkpoint": "artifacts/reid_coseno/mejorado.pt",
+      "coseno_val": 0.8164,
+      "peso_mb": 4.51,
+      "ms_por_recorte": 16.23,
+      "ms_por_recorte_lote": 15.01,
+      "fiabilidad": {
+        "pos_media": 0.7859,
+        "neg_media": 0.4599,
+        "separacion": 0.326,
+        "tpr_umbral_050": 0.9543,
+        "tnr_umbral_050": 0.6061,
+        "accuracy_umbral_050": 0.8767,
+        "pos_p10": 0.5584,
+        "neg_p90": 0.6295
+      },
+      "ic95_coseno_val": [
+        0.8096,
+        0.8243
+      ],
+      "ic95_accuracy_050": [
+        0.848,
+        0.9037
+      ],
+      "historial_val_cos": [],
+      "razones_vs_teacher": {
+        "coseno": 0.8164,
+        "separacion": 1.2452,
+        "accuracy_050": 1.057
+      }
+    }
+  }
+}

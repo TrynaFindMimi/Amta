@@ -26,6 +26,7 @@ checkpoints/
 *.task
 *.pth
 *.pt
+*.npz
 *.ckpt
 *.safetensors
 *.tar

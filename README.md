@@ -14,6 +14,8 @@ Los experimentos se hicieron en CPU, con subconjuntos de WFLW y pocas épocas. L
 - `scripts/download_data.py`: descarga WFLW y construye la caché de recortes.
 - `scripts/build_notebooks.py`: genera los cuadernos (solo código, sin celdas de texto).
 - `BITACORA.md`: decisiones, resultados y próximos pasos.
+- `amta/reid/`: destilación ReID DINOv2 → MobileNetV3 con umbral coseno fijo en 0,50.
+- `BITACORA_REID_COSENO.md` y `resultados_reid_coseno.json`: bitácora y métricas de esa prueba.
 
 ## Resultados
 
@@ -102,6 +104,28 @@ uv run pytest
 | `prueba_05_robustez.ipynb` | Evalúa los subconjuntos oficiales de WFLW y varias corrupciones sintéticas. |
 | `prueba_06_eficiencia.ipynb` | Compara PyTorch, ONNX FP32 y ONNX INT8 en tamaño, latencia y precisión. |
 | `prueba_07_analisis.ipynb` | Error por punto, por región, curva PCK e intervalo bootstrap. |
+
+## Destilación ReID
+
+Experimento separado del de landmarks, integrado el 14 de diciembre. Usa 4 videos
+del repo `AMTA_prueba1_destilation` (2.708 recortes) y mantiene el umbral de
+fiabilidad en **0,50**. El maestro es `facebook/dinov2-small` y el alumno es
+MobileNetV3-Small con proyección a 384 dimensiones, exportada a TorchScript
+optimizado. Se reportan coseno contra el maestro, separación positivos−negativos,
+accuracy a 0,50, IC95 bootstrap y latencia individual y por lote.
+
+```bash
+.venv/bin/python -m amta.reid.prueba_coseno_reid \
+  --variants baseline mejorado --split in_domain \
+  --epochs 20 --ridge --threads 8
+```
+
+El split `in_domain` mezcla los 4 videos y mide el techo dentro de la misma
+distribución. Para medir generalización a cámara nunca vista, usar
+`--split unseen`. Los videos y la caché se leen desde
+`../AMTA_prueba1_destilation/v-jepa-2`; los checkpoints y logs van a
+`artifacts/reid_coseno/` y no se versionan. El detalle está en
+`BITACORA_REID_COSENO.md`.
 
 ## Métodos
 
